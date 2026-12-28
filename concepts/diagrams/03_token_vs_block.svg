@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 276" width="760" height="276" role="img" aria-label="The same prompt matched by 16-token blocks and by single tokens around token 1,545" font-family="Liberation Sans, Helvetica, Arial, sans-serif"><rect width="760" height="276" fill="#ffffff"/>
+<text x="20.0" y="26.0" font-size="15" fill="#191919" text-anchor="start" font-weight="700">A shared prefix of 1,545 tokens, seen at the point where two prompts diverge</text>
+<text x="20.0" y="58.0" font-size="12" fill="#191919" text-anchor="start" font-weight="700">vLLM: 16-token blocks</text>
+<text x="740.0" y="58.0" font-size="12" fill="#666666" text-anchor="end">reuse 1,536, compute from 1,536</text>
+<rect x="61.0" y="68.0" width="158.0" height="34.0" rx="2" fill="#00b894"/>
+<text x="140.0" y="90.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700">hash matches</text>
+<rect x="221.0" y="68.0" width="158.0" height="34.0" rx="2" fill="#00b894"/>
+<text x="300.0" y="90.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700">hash matches</text>
+<rect x="381.0" y="68.0" width="158.0" height="34.0" rx="2" fill="#e4e4e4"/>
+<text x="460.0" y="90.0" font-size="12" fill="#191919" text-anchor="middle">9 of 16 equal: miss</text>
+<rect x="541.0" y="68.0" width="158.0" height="34.0" rx="2" fill="#e4e4e4"/>
+<text x="620.0" y="90.0" font-size="12" fill="#191919" text-anchor="middle">not reached</text>
+<text x="20.0" y="138.0" font-size="12" fill="#191919" text-anchor="start" font-weight="700">SGLang: 1-token slots</text>
+<text x="740.0" y="138.0" font-size="12" fill="#666666" text-anchor="end">reuse 1,545, compute from 1,545</text>
+<rect x="60.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="70.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="80.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="90.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="100.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="110.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="120.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="130.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="140.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="150.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="160.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="170.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="180.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="190.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="200.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="210.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="220.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="230.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="240.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="250.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="260.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="270.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="280.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="290.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="300.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="310.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="320.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="330.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="340.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="350.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="360.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="370.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="380.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="390.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="400.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="410.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="420.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="430.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="440.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="450.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="460.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#00b894"/>
+<rect x="470.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="480.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="490.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="500.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="510.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="520.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="530.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="540.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="550.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="560.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="570.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="580.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="590.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="600.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="610.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="620.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="630.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="640.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="650.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="660.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="670.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="680.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<rect x="690.8" y="148.0" width="8.4" height="34.0" rx="1" fill="#e4e4e4"/>
+<line x1="380.0" y1="62.0" x2="380.0" y2="204.0" stroke="#f47230" stroke-width="2"/>
+<line x1="470.0" y1="62.0" x2="470.0" y2="204.0" stroke="#f47230" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="376.0" y="218.0" font-size="12" fill="#f47230" text-anchor="end" font-weight="700">token 1,536</text>
+<text x="474.0" y="218.0" font-size="12" fill="#f47230" text-anchor="start" font-weight="700">token 1,545: first difference</text>
+<text x="60.0" y="200.0" font-size="11" fill="#666666" text-anchor="middle">1,504</text>
+<text x="700.0" y="200.0" font-size="11" fill="#666666" text-anchor="middle">1,568</text>
+<text x="20.0" y="254.0" font-size="12" fill="#666666" text-anchor="start">The gap is 9 tokens here and never more than 15. At 27.5 µs per token, 9 tokens are 0.25 ms of prefill.</text></svg>
