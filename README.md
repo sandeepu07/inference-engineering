@@ -31,3 +31,7 @@ jupyter lab
 ```
 
 GPU-only cells (e.g. vLLM / SGLang) are guarded by a flag and skipped on CPU.
+
+## Credit
+
+Our understanding of these topics started with the [vLLM & SGLang Engineering](https://maven.com/rajat-dandekar/vllm-sglang-engineering) course by Dr. Sreedath Panat, Dr. Rajat Dandekar and Dr. Raj Dandekar.
