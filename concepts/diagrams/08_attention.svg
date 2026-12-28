@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="Attention weights of head 1 and head 2 as two triangular heat maps" font-family="Liberation Sans, Helvetica, Arial, sans-serif"><rect width="760" height="300" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" fill="#191919" text-anchor="start" font-weight="700">Attention weights: each row says where one token looks, and sums to 1</text>
+<text x="90" y="56" font-size="13" fill="#191919" text-anchor="start" font-weight="700">Head 1</text>
+<text x="112" y="76" font-size="12" fill="#666666" text-anchor="middle">my</text>
+<text x="156" y="76" font-size="12" fill="#666666" text-anchor="middle">order</text>
+<text x="200" y="76" font-size="12" fill="#666666" text-anchor="middle">has</text>
+<text x="244" y="76" font-size="12" fill="#666666" text-anchor="middle">still</text>
+<text x="288" y="76" font-size="12" fill="#666666" text-anchor="middle">not</text>
+<text x="82" y="108" font-size="12" fill="#191919" text-anchor="end">my</text>
+<rect x="90" y="84" width="44" height="37.84" fill="#257de0" fill-opacity="1" stroke="#ffffff" stroke-width="1"/>
+<text x="112" y="108" font-size="12" fill="#ffffff" text-anchor="middle">1.00</text>
+<rect x="134" y="84" width="44" height="37.84" fill="#e4e4e4" fill-opacity="0.7" stroke="#ffffff" stroke-width="1"/>
+<rect x="178" y="84" width="44" height="37.84" fill="#e4e4e4" fill-opacity="0.7" stroke="#ffffff" stroke-width="1"/>
+<rect x="222" y="84" width="44" height="37.84" fill="#e4e4e4" fill-opacity="0.7" stroke="#ffffff" stroke-width="1"/>
+<rect x="266" y="84" width="44" height="37.84" fill="#e4e4e4" fill-opacity="0.7" stroke="#ffffff" stroke-width="1"/>
+<text x="82" y="145.84" font-size="12" fill="#191919" text-anchor="end">order</text>
+<rect x="90" y="121.84" width="44" height="37.84" fill="#257de0" fill-opacity="0.2198" stroke="#ffffff" stroke-width="1"/>
+<text x="112" y="145.84" font-size="12" fill="#191919" text-anchor="middle">0.17</text>
+<rect x="134" y="121.84" width="44" height="37.84" fill="#257de0" fill-opacity="0.8402" stroke="#ffffff" stroke-width="1"/>
+<text x="156" y="145.84" font-size="12" fill="#ffffff" text-anchor="middle">0.83</text>
+<rect x="178" y="121.84" width="44" height="37.84" fill="#e4e4e4" fill-opacity="0.7" stroke="#ffffff" stroke-width="1"/>
+<rect x="222" y="121.84" width="44" height="37.84" fill="#e4e4e4" fill-opacity="0.7" stroke="#ffffff" stroke-width="1"/>
+<rect x="266" y="121.84" width="44" height="37.84" fill="#e4e4e4" fill-opacity="0.7" stroke="#ffffff" stroke-width="1"/>
+<text x="82" y="183.68" font-size="12" fill="#191919" text-anchor="end">has</text>
+<rect x="90" y="159.68" width="44" height="37.84" fill="#257de0" fill-opacity="0.2574" stroke="#ffffff" stroke-width="1"/>
+<text x="112" y="183.68" font-size="12" fill="#191919" text-anchor="middle">0.21</text>
+<rect x="134" y="159.68" width="44" height="37.84" fill="#257de0" fill-opacity="0.2574" stroke="#ffffff" stroke-width="1"/>
+<text x="156" y="183.68" font-size="12" fill="#191919" text-anchor="middle">0.21</text>
+<rect x="178" y="159.68" width="44" height="37.84" fill="#257de0" fill-opacity="0.6146" stroke="#ffffff" stroke-width="1"/>
+<text x="200" y="183.68" font-size="12" fill="#ffffff" text-anchor="middle">0.59</text>
+<rect x="222" y="159.68" width="44" height="37.84" fill="#e4e4e4" fill-opacity="0.7" stroke="#ffffff" stroke-width="1"/>
+<rect x="266" y="159.68" width="44" height="37.84" fill="#e4e4e4" fill-opacity="0.7" stroke="#ffffff" stroke-width="1"/>
+<text x="82" y="221.52" font-size="12" fill="#191919" text-anchor="end">still</text>
+<rect x="90" y="197.52" width="44" height="37.84" fill="#257de0" fill-opacity="0.2198" stroke="#ffffff" stroke-width="1"/>
+<text x="112" y="221.52" font-size="12" fill="#191919" text-anchor="middle">0.17</text>
+<rect x="134" y="197.52" width="44" height="37.84" fill="#257de0" fill-opacity="0.5864" stroke="#ffffff" stroke-width="1"/>
+<text x="156" y="221.52" font-size="12" fill="#ffffff" text-anchor="middle">0.56</text>
+<rect x="178" y="197.52" width="44" height="37.84" fill="#257de0" fill-opacity="0.2198" stroke="#ffffff" stroke-width="1"/>
+<text x="200" y="221.52" font-size="12" fill="#191919" text-anchor="middle">0.17</text>
+<rect x="222" y="197.52" width="44" height="37.84" fill="#257de0" fill-opacity="0.154" stroke="#ffffff" stroke-width="1"/>
+<text x="244" y="221.52" font-size="12" fill="#191919" text-anchor="middle">0.10</text>
+<rect x="266" y="197.52" width="44" height="37.84" fill="#e4e4e4" fill-opacity="0.7" stroke="#ffffff" stroke-width="1"/>
+<text x="82" y="259.36" font-size="12" fill="#191919" text-anchor="end" font-weight="700">not</text>
+<rect x="90" y="235.36" width="44" height="37.84" fill="#257de0" fill-opacity="0.1164" stroke="#ffffff" stroke-width="1"/>
+<text x="112" y="259.36" font-size="12" fill="#191919" text-anchor="middle">0.06</text>
+<rect x="134" y="235.36" width="44" height="37.84" fill="#257de0" fill-opacity="0.7086" stroke="#ffffff" stroke-width="1"/>
+<text x="156" y="259.36" font-size="12" fill="#ffffff" text-anchor="middle">0.69</text>
+<rect x="178" y="235.36" width="44" height="37.84" fill="#257de0" fill-opacity="0.1446" stroke="#ffffff" stroke-width="1"/>
+<text x="200" y="259.36" font-size="12" fill="#191919" text-anchor="middle">0.09</text>
+<rect x="222" y="235.36" width="44" height="37.84" fill="#257de0" fill-opacity="0.0976" stroke="#ffffff" stroke-width="1"/>
+<text x="244" y="259.36" font-size="12" fill="#191919" text-anchor="middle">0.04</text>
+<rect x="266" y="235.36" width="44" height="37.84" fill="#257de0" fill-opacity="0.1634" stroke="#ffffff" stroke-width="1"/>
+<text x="288" y="259.36" font-size="12" fill="#191919" text-anchor="middle">0.11</text>
+<text x="450" y="56" font-size="13" fill="#191919" text-anchor="start" font-weight="700">Head 2</text>
+<text x="472" y="76" font-size="12" fill="#666666" text-anchor="middle">my</text>
+<text x="516" y="76" font-size="12" fill="#666666" text-anchor="middle">order</text>
+<text x="560" y="76" font-size="12" fill="#666666" text-anchor="middle">has</text>
+<text x="604" y="76" font-size="12" fill="#666666" text-anchor="middle">still</text>
+<text x="648" y="76" font-size="12" fill="#666666" text-anchor="middle">not</text>
+<text x="442" y="108" font-size="12" fill="#191919" text-anchor="end">my</text>
+<rect x="450" y="84" width="44" height="37.84" fill="#257de0" fill-opacity="1" stroke="#ffffff" stroke-width="1"/>
+<text x="472" y="108" font-size="12" fill="#ffffff" text-anchor="middle">1.00</text>
+<rect x="494" y="84" width="44" height="37.84" fill="#e4e4e4" fill-opacity="0.7" stroke="#ffffff" stroke-width="1"/>
+<rect x="538" y="84" width="44" height="37.84" fill="#e4e4e4" fill-opacity="0.7" stroke="#ffffff" stroke-width="1"/>
+<rect x="582" y="84" width="44" height="37.84" fill="#e4e4e4" fill-opacity="0.7" stroke="#ffffff" stroke-width="1"/>
+<rect x="626" y="84" width="44" height="37.84" fill="#e4e4e4" fill-opacity="0.7" stroke="#ffffff" stroke-width="1"/>
+<text x="442" y="145.84" font-size="12" fill="#191919" text-anchor="end">order</text>
+<rect x="450" y="121.84" width="44" height="37.84" fill="#257de0" fill-opacity="0.9812" stroke="#ffffff" stroke-width="1"/>
+<text x="472" y="145.84" font-size="12" fill="#ffffff" text-anchor="middle">0.98</text>
+<rect x="494" y="121.84" width="44" height="37.84" fill="#257de0" fill-opacity="0.0788" stroke="#ffffff" stroke-width="1"/>
+<text x="516" y="145.84" font-size="12" fill="#191919" text-anchor="middle">0.02</text>
+<rect x="538" y="121.84" width="44" height="37.84" fill="#e4e4e4" fill-opacity="0.7" stroke="#ffffff" stroke-width="1"/>
+<rect x="582" y="121.84" width="44" height="37.84" fill="#e4e4e4" fill-opacity="0.7" stroke="#ffffff" stroke-width="1"/>
+<rect x="626" y="121.84" width="44" height="37.84" fill="#e4e4e4" fill-opacity="0.7" stroke="#ffffff" stroke-width="1"/>
+<text x="442" y="183.68" font-size="12" fill="#191919" text-anchor="end">has</text>
+<rect x="450" y="159.68" width="44" height="37.84" fill="#257de0" fill-opacity="0.2856" stroke="#ffffff" stroke-width="1"/>
+<text x="472" y="183.68" font-size="12" fill="#191919" text-anchor="middle">0.24</text>
+<rect x="494" y="159.68" width="44" height="37.84" fill="#257de0" fill-opacity="0.5206" stroke="#ffffff" stroke-width="1"/>
+<text x="516" y="183.68" font-size="12" fill="#191919" text-anchor="middle">0.49</text>
+<rect x="538" y="159.68" width="44" height="37.84" fill="#257de0" fill-opacity="0.3138" stroke="#ffffff" stroke-width="1"/>
+<text x="560" y="183.68" font-size="12" fill="#191919" text-anchor="middle">0.27</text>
+<rect x="582" y="159.68" width="44" height="37.84" fill="#e4e4e4" fill-opacity="0.7" stroke="#ffffff" stroke-width="1"/>
+<rect x="626" y="159.68" width="44" height="37.84" fill="#e4e4e4" fill-opacity="0.7" stroke="#ffffff" stroke-width="1"/>
+<text x="442" y="221.52" font-size="12" fill="#191919" text-anchor="end">still</text>
+<rect x="450" y="197.52" width="44" height="37.84" fill="#257de0" fill-opacity="0.2104" stroke="#ffffff" stroke-width="1"/>
+<text x="472" y="221.52" font-size="12" fill="#191919" text-anchor="middle">0.16</text>
+<rect x="494" y="197.52" width="44" height="37.84" fill="#257de0" fill-opacity="0.436" stroke="#ffffff" stroke-width="1"/>
+<text x="516" y="221.52" font-size="12" fill="#191919" text-anchor="middle">0.40</text>
+<rect x="538" y="197.52" width="44" height="37.84" fill="#257de0" fill-opacity="0.2198" stroke="#ffffff" stroke-width="1"/>
+<text x="560" y="221.52" font-size="12" fill="#191919" text-anchor="middle">0.17</text>
+<rect x="582" y="197.52" width="44" height="37.84" fill="#257de0" fill-opacity="0.3138" stroke="#ffffff" stroke-width="1"/>
+<text x="604" y="221.52" font-size="12" fill="#191919" text-anchor="middle">0.27</text>
+<rect x="626" y="197.52" width="44" height="37.84" fill="#e4e4e4" fill-opacity="0.7" stroke="#ffffff" stroke-width="1"/>
+<text x="442" y="259.36" font-size="12" fill="#191919" text-anchor="end" font-weight="700">not</text>
+<rect x="450" y="235.36" width="44" height="37.84" fill="#257de0" fill-opacity="0.248" stroke="#ffffff" stroke-width="1"/>
+<text x="472" y="259.36" font-size="12" fill="#191919" text-anchor="middle">0.20</text>
+<rect x="494" y="235.36" width="44" height="37.84" fill="#257de0" fill-opacity="0.2104" stroke="#ffffff" stroke-width="1"/>
+<text x="516" y="259.36" font-size="12" fill="#191919" text-anchor="middle">0.16</text>
+<rect x="538" y="235.36" width="44" height="37.84" fill="#257de0" fill-opacity="0.5112" stroke="#ffffff" stroke-width="1"/>
+<text x="560" y="259.36" font-size="12" fill="#191919" text-anchor="middle">0.48</text>
+<rect x="582" y="235.36" width="44" height="37.84" fill="#257de0" fill-opacity="0.1258" stroke="#ffffff" stroke-width="1"/>
+<text x="604" y="259.36" font-size="12" fill="#191919" text-anchor="middle">0.07</text>
+<rect x="626" y="235.36" width="44" height="37.84" fill="#257de0" fill-opacity="0.1446" stroke="#ffffff" stroke-width="1"/>
+<text x="648" y="259.36" font-size="12" fill="#191919" text-anchor="middle">0.09</text>
+<text x="20" y="292" font-size="12" fill="#666666" text-anchor="start">Grey cells are later tokens. The mask removes them before softmax.</text>
+</svg>

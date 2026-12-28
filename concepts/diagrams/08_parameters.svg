@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" width="760" height="262" role="img" aria-label="Share of parameters by part for the toy model, GPT-2 small and Llama 3.1 8B" font-family="Liberation Sans, Helvetica, Arial, sans-serif"><rect width="760" height="262" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" fill="#191919" text-anchor="start" font-weight="700">Where the parameters are (share of each model)</text>
+<rect x="20" y="42" width="12" height="12" fill="#9b9b9b" fill-opacity="1" stroke="#ffffff" stroke-width="1"/>
+<text x="38" y="53" font-size="12" fill="#191919" text-anchor="start">Embeddings, output</text>
+<rect x="198" y="42" width="12" height="12" fill="#f47230" fill-opacity="1" stroke="#ffffff" stroke-width="1"/>
+<text x="216" y="53" font-size="12" fill="#191919" text-anchor="start">Attention</text>
+<rect x="313" y="42" width="12" height="12" fill="#257de0" fill-opacity="1" stroke="#ffffff" stroke-width="1"/>
+<text x="331" y="53" font-size="12" fill="#191919" text-anchor="start">FFN</text>
+<rect x="386" y="42" width="12" height="12" fill="#00b894" fill-opacity="1" stroke="#ffffff" stroke-width="1"/>
+<text x="404" y="53" font-size="12" fill="#191919" text-anchor="start">Norms, biases</text>
+<text x="120" y="94" font-size="13" fill="#191919" text-anchor="end" font-weight="700">This model</text>
+<text x="120" y="111" font-size="11" fill="#666666" text-anchor="end">216</text>
+<rect x="132" y="74" width="177.778" height="42" fill="#9b9b9b" fill-opacity="1" stroke="#ffffff" stroke-width="1"/>
+<text x="220.889" y="100" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">29.6%</text>
+<rect x="309.778" y="74" width="177.778" height="42" fill="#f47230" fill-opacity="1" stroke="#ffffff" stroke-width="1"/>
+<text x="398.667" y="100" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">29.6%</text>
+<rect x="487.556" y="74" width="177.778" height="42" fill="#257de0" fill-opacity="1" stroke="#ffffff" stroke-width="1"/>
+<text x="576.444" y="100" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">29.6%</text>
+<rect x="665.333" y="74" width="66.6667" height="42" fill="#00b894" fill-opacity="1" stroke="#ffffff" stroke-width="1"/>
+<text x="698.667" y="100" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">11.1%</text>
+<text x="120" y="156" font-size="13" fill="#191919" text-anchor="end" font-weight="700">GPT-2 small</text>
+<text x="120" y="173" font-size="11" fill="#666666" text-anchor="end">124.4 million</text>
+<rect x="132" y="136" width="189.893" height="42" fill="#9b9b9b" fill-opacity="1" stroke="#ffffff" stroke-width="1"/>
+<text x="226.947" y="162" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">31.6%</text>
+<rect x="321.893" y="136" width="136.507" height="42" fill="#f47230" fill-opacity="1" stroke="#ffffff" stroke-width="1"/>
+<text x="390.147" y="162" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">22.8%</text>
+<rect x="458.401" y="136" width="273.014" height="42" fill="#257de0" fill-opacity="1" stroke="#ffffff" stroke-width="1"/>
+<text x="594.908" y="162" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">45.5%</text>
+<rect x="731.415" y="136" width="0.585073" height="42" fill="#00b894" fill-opacity="1" stroke="#ffffff" stroke-width="1"/>
+<text x="120" y="218" font-size="13" fill="#191919" text-anchor="end" font-weight="700">Llama 3.1 8B</text>
+<text x="120" y="235" font-size="11" fill="#666666" text-anchor="end">8.03 billion</text>
+<rect x="132" y="198" width="78.5035" height="42" fill="#9b9b9b" fill-opacity="1" stroke="#ffffff" stroke-width="1"/>
+<text x="171.252" y="224" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">13.1%</text>
+<rect x="210.504" y="198" width="100.284" height="42" fill="#f47230" fill-opacity="1" stroke="#ffffff" stroke-width="1"/>
+<text x="260.646" y="224" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">16.7%</text>
+<rect x="310.787" y="198" width="421.193" height="42" fill="#257de0" fill-opacity="1" stroke="#ffffff" stroke-width="1"/>
+<text x="521.384" y="224" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">70.2%</text>
+<rect x="731.98" y="198" width="0.0198928" height="42" fill="#00b894" fill-opacity="1" stroke="#ffffff" stroke-width="1"/>
+</svg>
