@@ -8,6 +8,6 @@ means for serving. The [notebooks](../notebook/) run the same ideas as code.
 | # | Topic | Status | Core ideas |
 |---|---|---|---|
 | 00 | [Foundations](00_foundations.md) | ✅ | Forward pass, KV cache, VRAM budget, compute-bound vs memory-bound, batching, latency metrics, cost |
-| 01 | Architecture | ⬜ | The parts of a serving engine: scheduler, KV-cache manager, workers |
+| 01 | [vLLM architecture](01_vllm_architecture.md) | ✅ | Processes, step loop, continuous batching, paged KV blocks, chunked prefill, prefix caching, preemption, async scheduling |
 
 Status: ⬜ not started · 🟨 in progress · ✅ done
