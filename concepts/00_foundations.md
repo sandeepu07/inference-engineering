@@ -1,23 +1,23 @@
-# 00 · Foundations: LLM inference is a memory problem
+# 00 · Foundations: LLM inference is limited by memory
 
-Serving a language model looks like a compute problem and mostly isn't. To write one token for one chat, an H100 spends about 4.8 ms reading the weights of an 8B model and 0.016 ms doing maths on them. Almost everything a serving engine does follows from that gap.
+To write one token for one chat, an H100 spends about 4.8 ms reading the weights of an 8B model and 0.016 ms doing maths on them. Batching shares that read across chats, and quantization shrinks it.
 
-Our view in four lines:
+Our view:
 
 - **Decode is limited by memory bandwidth.** One chat leaves the arithmetic units more than 99% idle.
-- **Batching is the main lever**, because many chats can share one read of the weights.
-- **The KV cache is the price.** It fills VRAM, and every step re-reads it.
-- **So capacity planning is byte counting.** Know the bytes per step and you know the latency, the concurrency and the cost.
+- **Batching helps most**, because many chats can share one read of the weights.
+- **Each chat in the batch needs its own KV cache.** The cache fills VRAM, and every step re-reads it.
+- **Plan capacity by counting bytes.** The bytes read per step set the latency, the number of chats and the cost.
 
-The numbers below are calculated from published hardware specifications and model shapes, not measured. Treat latencies as lower bounds. To run the ideas, start with the [starter notebook](../notebook/00_llm_inference_fundamentals_starter.ipynb) and then the [deep dive](../notebook/00_llm_inference_fundamentals_deep_dive.ipynb).
+We calculated the numbers below from published hardware specifications and model shapes. We did not measure them. Treat latencies as lower bounds. To run the ideas, start with the [starter notebook](../notebook/00_llm_inference_fundamentals_starter.ipynb) and then the [deep dive](../notebook/00_llm_inference_fundamentals_deep_dive.ipynb).
 
-**Contents:** [Reference setup](#1-the-reference-setup) · [Generation loop](#2-the-generation-loop) · [Attention and the KV cache](#3-attention-and-why-the-kv-cache-works) · [VRAM](#4-where-the-vram-goes) · [Memory hierarchy](#5-why-the-weights-are-re-read-every-step) · [Two limits](#6-compute-bound-or-memory-bound) · [Batching](#7-what-batching-buys-and-where-it-stops) · [Latency](#8-what-the-user-feels) · [Cost](#9-what-a-token-costs) · [Applying the model](#10-applying-the-model) · [Calculator](#11-a-calculator)
+**Contents:** [Reference setup](#1-the-reference-setup) · [Generation loop](#2-the-generation-loop) · [Attention and the KV cache](#3-attention-and-why-the-kv-cache-works) · [VRAM](#4-where-the-vram-goes) · [Memory hierarchy](#5-why-the-weights-are-re-read-every-step) · [Two limits](#6-compute-bound-or-memory-bound) · [Batching](#7-what-batching-buys-and-where-it-stops) · [Latency](#8-latency-for-the-user) · [Cost](#9-what-a-token-costs) · [Using these numbers](#10-using-these-numbers) · [Calculator](#11-a-calculator)
 
 ---
 
 ## 1. The reference setup
 
-One model and one GPU run through the whole document.
+Every example uses this model and GPU unless it says otherwise.
 
 | Quantity | Value | Notes |
 |---|---|---|
@@ -26,13 +26,13 @@ One model and one GPU run through the whole document.
 | GPU | 1 × H100 SXM | 80 GB VRAM, **3.35 TB/s** memory bandwidth, **989 TFLOPS** dense BF16 |
 | One chat | 2,000 tokens in, 500 out | average length while answering: 2,000 + 500/2 = 2,250 tokens |
 
-**BF16** is a 16-bit float that keeps float32's 8-bit exponent and cuts the mantissa to 7 bits: the same range, fewer significant digits, 2 bytes per number. GB means 10⁹ bytes, KiB means 1,024 bytes, and one FLOP is one multiply or one add.
+**BF16** is a 16-bit float that keeps float32's 8-bit exponent and cuts the mantissa to 7 bits. It covers the same range with fewer significant digits and takes 2 bytes per number. GB means 10⁹ bytes, KiB means 1,024 bytes, and one FLOP is one multiply or one add.
 
 ---
 
 ## 2. The generation loop
 
-A **forward pass** pushes token vectors through every layer once and ends with a score for each of the 128,256 vocabulary entries. One token is picked, appended, and the loop runs again.
+A **forward pass** pushes token vectors through every layer once and ends with a score for each of the 128,256 vocabulary entries. The engine picks one token, appends it and runs the loop again.
 
 ```mermaid
 flowchart LR
@@ -45,9 +45,9 @@ flowchart LR
   C -->|"append 1 row"| K
 ```
 
-The loop-back arrow is the root constraint. The next token needs the current one as input, so an ordinary decode loop can never have two steps of the same chat in flight. Speculative decoding exists to attack that arrow.
+The arrow back to the start is the main constraint. The next token needs the current one as input, so an ordinary decode loop cannot run two steps of the same chat at once. Speculative decoding works around this by guessing several tokens and checking them in one pass.
 
-The loop has two phases that run the same code with opposite bottlenecks:
+The loop has two phases. They run the same code, but compute limits prefill and memory limits decode:
 
 ```mermaid
 flowchart LR
@@ -77,7 +77,7 @@ Each weight is multiplied by one input and added to a running sum, so a token co
 | MLP | gate and up: 4096×14336 each; down: 14336×4096 | 176.2 M | 352 MB | 81% |
 | **One layer** | | **218.1 M** | **436 MB** | 100% |
 
-The 32 layers come to 13.96 GB. The embedding table and the output matrix add about 1.05 GB each. The embedding table is a row lookup rather than a full read, so a step really streams nearer 15 GB. We use 16 GB throughout because it is easy to carry in your head and slightly pessimistic.
+The 32 layers come to 13.96 GB. The embedding table and the output matrix add about 1.05 GB each. The embedding table is a row lookup rather than a full read, so a step really streams nearer 15 GB. We use 16 GB throughout because it is easy to remember and slightly overstates the read.
 
 ---
 
@@ -89,7 +89,7 @@ Each token vector is multiplied by three trained matrices to give a **query** (w
 \text{out}_i=\sum_{j\le i}\mathrm{softmax}_j\left(\frac{q_i\cdot k_j}{\sqrt{d_{head}}}\right)v_j
 ```
 
-A small case with head size 2. The current token has query (1, 2), and the three keys it can see, its own included, are (1, 0), (0, 2) and (1, 1):
+Here is a small case with head size 2. The current token has query (1, 2), and the three keys it can see, its own included, are (1, 0), (0, 2) and (1, 1):
 
 | | Token 1 | Token 2 | Token 3 (current) |
 |---|---:|---:|---:|
@@ -99,7 +99,7 @@ A small case with head size 2. The current token has query (1, 2), and the three
 
 The output is 7% of the first value, 62% of the second and 31% of the third.
 
-**The causal mask is what makes caching legal.** A token only sees positions at or before its own, so an old token's key and value can never depend on something that arrives later. Once computed, they are final. Queries are different: each is used at its own step and never again, so there is nothing to gain from storing them.
+**Caching works because of the causal mask.** A token only sees positions at or before its own, so an old token's key and value can never depend on something that arrives later. Once computed, they never change. A query is used only at its own step, so storing it would save nothing.
 
 ```mermaid
 flowchart LR
@@ -116,7 +116,7 @@ flowchart LR
   Q -.->|discard| T["freed"]
 ```
 
-One row is computed; the whole history is read. A 32K-token chat reads 4.3 GB of cache per token, which is 1.28 ms of pure bandwidth on every token it writes.
+Each step computes one new row and reads every past row. A 32K-token chat reads 4.3 GB of cache for every token it writes, which takes 1.28 ms at full bandwidth.
 
 ### What caching saves
 
@@ -126,13 +126,13 @@ Take a prompt of $`P`$ tokens and an answer of $`N`$ tokens, and count how many 
 \text{without cache}=NP+\frac{N(N-1)}{2}\qquad\qquad \text{with cache}=P+(N-1)
 ```
 
-For our chat that is 1,124,750 token passes against 2,499, or **450× less work**. The −1 is there because prefill already produces the first answer token.
+For our chat that is 1,124,750 token passes against 2,499, or **450× less work**. The formula has a −1 because prefill already produces the first answer token.
 
-The cache does not delete the cost so much as **convert** it. Quadratic arithmetic becomes a linear amount of VRAM that has to be re-read every step. A compute problem turns into a memory problem, and the rest of inference engineering deals with the consequences.
+The cache trades arithmetic for memory. Without it, the arithmetic grows with the square of the answer length. With it, the arithmetic grows linearly, but so does the VRAM the cache occupies, and every step has to re-read that VRAM.
 
 ### How big the cache gets
 
-Two tensors (K and V), for every layer, every KV head and every element of the head:
+The cache holds two tensors (K and V) for every layer, every KV head and every element of the head:
 
 ```math
 \text{KV per token}=2\times32\ \text{layers}\times8\ \text{heads}\times128\times2\ \text{bytes}=131{,}072\ \text{B}=128\ \text{KiB}
@@ -149,7 +149,7 @@ Llama 3.1 uses **grouped-query attention (GQA)**: four query heads share one KV 
 | 32,768 | 4.29 GB | 12 |
 | 131,072 (model maximum) | 17.2 GB | 3 |
 
-At full context, **one chat's cache is bigger than the model**. An easy mistake here is to multiply by the head count *and* by 4,096. The 4,096 is already split across the 32 query heads, so the per-head size is 128.
+At full context, **one chat's cache is bigger than the model**. A common mistake is to multiply by both the head count and 4,096. The 4,096 is already split across the 32 query heads, so the per-head size is 128.
 
 ---
 
@@ -161,12 +161,12 @@ At full context, **one chat's cache is bigger than the model**. An easy mistake 
 
 ![VRAM budget of one H100 and how many chats fit](diagrams/00_vram_budget.svg)
 
-- **Weights** are fixed.
-- **Activations**, the intermediate tensors one GPU program writes for the next, are recycled at every layer.
+- **Weights** take the same space at any load.
+- **Activations**, the intermediate tensors one GPU program writes for the next, reuse the same memory at every layer.
 - **Overhead** is driver state, recorded CUDA graphs and fragmentation. The 2 GB is an allowance.
 - **KV cache** is the only part that grows. When it is full, new requests queue, even though the arithmetic units are mostly idle.
 
-Activations are smaller than people expect. Following one layer through a 2,000-token prefill shows the peak:
+Activations need far less than the 2 GB we allow. In one layer of a 2,000-token prefill they peak at 188 MB:
 
 ```mermaid
 sequenceDiagram
@@ -192,7 +192,7 @@ sequenceDiagram
   Note over V: only K and V survive the layer
 ```
 
-Only K and V outlive the layer. In decode the same flow carries one 8 KB row per chat instead of 16 MB, so nearly all the traffic is weights and KV.
+Only K and V stay in memory after the layer finishes. In decode the same steps move one 8 KB row per chat instead of 16 MB, so nearly all the traffic is weights and KV.
 
 ---
 
@@ -205,7 +205,7 @@ Only K and V outlive the layer. In decode the same flow carries one 8 KB row per
 | L2 | 50 MB, shared by all SMs | buffer in front of VRAM |
 | **VRAM (HBM3)** | **80 GB at 3.35 TB/s** | weights, KV cache, activations |
 
-An **SM (streaming multiprocessor)** is one of the H100's 132 independent compute blocks. All the on-chip memory together is roughly 120 MB. A single layer is 436 MB, about 3.6 times larger, so matrices are cut into tiles: load a tile, multiply, write the result, load the next.
+An **SM (streaming multiprocessor)** is one of the H100's 132 independent compute blocks. All the on-chip memory together is roughly 120 MB. A single layer is 436 MB, about 3.6 times larger, so the GPU cuts matrices into tiles. Each SM loads a tile, multiplies it, writes the result and loads the next.
 
 ```mermaid
 flowchart TB
@@ -230,7 +230,7 @@ flowchart TB
   L2 -->|"activations, new K/V"| H
 ```
 
-The model cannot stay warm on the chip between steps, so every step streams all of it again. Speed therefore depends on **how often each tile is reused before it is evicted**: once in single-chat decode, 128 times with 128 chats, 2,000 times in our prefill.
+The model does not fit on the chip, so every step streams all of it again. Speed therefore depends on **how many times the GPU uses each tile before evicting it**. That is once in single-chat decode, 128 times with 128 chats and 2,000 times in our prefill.
 
 ---
 
@@ -253,17 +253,17 @@ t_{step}\ \ge\ \max\left(\frac{\text{FLOPs}}{989\ \text{TFLOPS}},\ \frac{\text{b
 I_{ridge}=\frac{989\times10^{12}}{3.35\times10^{12}}\approx 295\ \text{FLOPs per byte}
 ```
 
-Below 295, the cores wait for bytes. Above it, the bytes wait for the cores.
+Below 295, memory bandwidth limits the step. Above it, arithmetic does.
 
 ![Roofline for one H100 with decode and prefill points](diagrams/00_roofline.svg)
 
-Nobody gets peak arithmetic in practice. From here on **we assume prefill reaches a little under 60% of peak, which makes our 2,000-token prefill 55 ms** rather than 32. That is a planning assumption; measure your own.
+Real workloads do not reach peak arithmetic. From here on **we assume prefill reaches a little under 60% of peak, which makes our 2,000-token prefill 55 ms** rather than 32. Replace this assumption with your own measurement.
 
 ---
 
 ## 7. What batching buys, and where it stops
 
-An engine runs every chat through layer 1, then every chat through layer 2, and so on. The weights are streamed once for the whole batch:
+An engine runs every chat through layer 1, then every chat through layer 2, and so on. The GPU streams the weights once for the whole batch:
 
 ```mermaid
 flowchart TB
@@ -278,7 +278,7 @@ flowchart TB
   BAD ~~~ GOOD
 ```
 
-The weights are shared but the KV cache is private, so each extra chat still adds bytes. With $`B`$ chats of average context $`c`$:
+Chats share the weights, but each chat has its own KV cache, so every extra chat still adds bytes. With $`B`$ chats of average context $`c`$:
 
 ```math
 t_{step}=\frac{16\times10^9+B\,c\times131{,}072}{3.35\times10^{12}}
@@ -301,15 +301,15 @@ Going from 1 to 128 chats multiplies throughput by 39 and step time by only 3.3.
 
 ![Weight and KV bytes read per decode step](diagrams/00_step_bytes.svg)
 
-Three consequences shape how we think about serving:
+This has three consequences for serving:
 
-1. **Decode has an intensity ceiling.** As the batch grows, intensity approaches $`16\times10^9/(131{,}072\,c)`$, which is 54 at our context length. Reaching 295 would need contexts under about 413 tokens. At normal lengths, adding chats never makes decode compute-bound.
-2. **The cache overtakes the weights at about 122,000 cached tokens**, roughly 54 of our chats. Past that point throughput flattens, and shrinking the KV cache helps more than shrinking the weights.
-3. **A full KV pool costs 20.3 ms per step whatever is in it**, because 16 + 52 GB is read either way. It might hold 176 short chats at 8,683 tokens/s or 12 chats of 32K at about 595. Same latency, about 15 times less output.
+1. **Decode has a maximum intensity.** As the batch grows, intensity approaches $`16\times10^9/(131{,}072\,c)`$, which is 54 at our context length. Reaching 295 would need contexts under about 413 tokens. At normal lengths, adding chats never makes decode compute-bound.
+2. **The cache outweighs the model at about 122,000 cached tokens**, roughly 54 of our chats. Past that point throughput grows slowly, and shrinking the KV cache helps more than shrinking the weights.
+3. **A full KV pool costs 20.3 ms per step whatever is in it**, because the GPU reads 16 + 52 GB either way. The pool might hold 176 short chats at 8,683 tokens/s or 12 chats of 32K at about 595. The latency is the same, but the long chats produce about 15 times fewer tokens per second.
 
 ### Which limit am I hitting?
 
-There is a third regime that specifications don't show: **overhead-bound**, where launching GPU programs and running Python takes longer than either the maths or the reads. Small models live here. GPT-2 in FP16 is about 0.25 GB, which a T4 can read in under 1 ms. If a step takes tens of milliseconds, memory is not the reason. Check for this first, because it hides the other two.
+A step can also be **overhead-bound**, which means that launching GPU programs and running Python takes longer than the maths or the reads. Specifications do not show this. It is common with small models. GPT-2 in FP16 is about 0.25 GB, which a T4 can read in under 1 ms. If a GPT-2 step takes tens of milliseconds, memory bandwidth is not the cause. Check for overhead first, because it hides the other two limits.
 
 ```mermaid
 flowchart TD
@@ -326,7 +326,7 @@ flowchart TD
 
 ---
 
-## 8. What the user feels
+## 8. Latency for the user
 
 | Metric | Meaning | Our example |
 |---|---|---|
@@ -340,15 +340,15 @@ A whole answer takes 55 ms + 499 × 16 ms ≈ 8.0 s, so decode is more than 99% 
 
 ![Queue, prefill and decode timeline with an inter-token latency spike](diagrams/00_timeline.svg)
 
-### The prefill tax
+### How prefill slows everyone else
 
-Suppose every new 2,000-token prompt is prefilled alone, between decode steps, with 128 chats running.
+Suppose the engine prefills each new 2,000-token prompt alone, between decode steps, with 128 chats running.
 
 - Each request costs 55 ms of prefill plus 500 / 7,978 = 63 ms of decode, so the GPU completes about **8.5 requests/s**.
-- In each second, 0.47 s goes to prefill, which leaves room for about 33 decode steps. About a quarter of the gaps contain a prefill and stretch to 16 + 55 = 71 ms.
+- In each second, prefill takes 0.47 s, which leaves time for about 33 decode steps. About a quarter of the gaps contain a prefill and stretch to 16 + 55 = 71 ms.
 - Average TPOT is about 30 ms, **P99 ITL is about 71 ms**, and output is about **4,250 tokens/s rather than 8,000**.
 
-Two lessons. A quoted throughput is meaningless until you know whether it includes prefill. And averages hide stutter: a single 55 ms stall moves a 500-token answer's TPOT by only 0.1 ms, but the user sees the pause. This is why prefix caching, chunked prefill and prefill/decode disaggregation exist.
+So ask whether a quoted throughput includes prefill before you compare it with another. Look at P99 ITL as well as the average, because a single 55 ms stall moves a 500-token answer's TPOT by only 0.1 ms. Prefix caching avoids repeated prefill, chunked prefill splits it into shorter pauses, and prefill/decode disaggregation moves it to other GPUs.
 
 ---
 
@@ -363,17 +363,17 @@ Assume an H100 rents for USD 2.50 an hour. Then the cost per million output toke
 | 128 chats, decode only | 7,978 | 0.087 |
 | 128 chats, including uncached 2,000-token prompts | 4,250 | 0.16 |
 
-Same hardware and same model, with a 39× spread between the first and third rows. The last row is the honest one for this workload: leaving prefill out of the estimate would halve the apparent cost. A long system prompt that is shared and cached is what pulls it back down.
+The hardware and model are the same in every row, yet the first costs 39× more than the third. Use the last row for this workload, because leaving out prefill would nearly halve the estimate. If chats share a long system prompt, caching it lowers the cost again.
 
-These figures assume the GPU stays full. Real traffic has peaks and quiet hours, so divide by your utilisation.
+These figures assume the GPU stays full. Traffic varies through the day, so divide the cost by your average utilisation.
 
 ---
 
-## 10. Applying the model
+## 10. Using these numbers
 
 ### Does FP8 make decode twice as fast?
 
-Only for a lone chat. With 128 chats, FP8 weights take the step from 53.7 to 45.7 GB, so 16.0 ms becomes 13.7 ms: **1.17×**. The other 37.7 GB is KV cache, which did not shrink. Store the KV cache in FP8 as well and the step drops to 26.9 GB and 8.0 ms, the full 2×. Capacity goes from 176 chats to 203 with FP8 weights and to 406 with both. Quality has to be checked separately for each change.
+Only with a single chat. With 128 chats, FP8 weights take the step from 53.7 to 45.7 GB, so 16.0 ms becomes 13.7 ms: **1.17×**. The KV cache accounts for 37.7 GB of that read and did not shrink. If you store the KV cache in FP8 as well, the step drops to 26.9 GB and 8.0 ms, which is the full 2×. Capacity goes from 176 chats to 203 with FP8 weights and to 406 with both. Check answer quality separately for each change.
 
 ### How many chats fit on 4 × H100 with a 70B model?
 
@@ -381,9 +381,9 @@ Only for a lone chat. With 128 chats, FP8 weights take the step from 53.7 to 45.
 - With 80 layers, KV is 320 KiB per token, or 2.68 GB for an 8K chat. That is **48 chats**.
 - Reading weights plus a full pool at the combined 13.4 TB/s takes **20.3 ms**, before any communication between GPUs.
 
-That matches the 8B figure on one GPU, and not by accident. A full pool always means reading about 68 GB per GPU per step.
+This matches the 8B figure on one GPU because a full pool always means reading about 68 GB per GPU per step.
 
-The same arithmetic exposes a common trap. A 70B model in FP8 is 71 GB and appears to fit in one H100's 72 usable GB. It loads, and then has no room to serve anyone. **Budget for weights plus cache, never weights alone.**
+A 70B model in FP8 is 71 GB, which appears to fit in one H100's 72 usable GB. That leaves almost no room for KV cache, so it cannot serve chats. **Budget for weights plus cache.**
 
 ```mermaid
 flowchart TB
@@ -399,18 +399,18 @@ flowchart TB
 
 For a 32K chat (4.29 GB), assuming NVMe at 7 GB/s and PCIe 5.0 ×16 at about 64 GB/s:
 
-| Option | Time | Our read |
+| Option | Time | Our view |
 |---|---:|---|
 | Read from VRAM | 1.3 ms | needed on every step |
 | Restore from CPU memory | 67 ms | good |
 | Restore from NVMe | 610 ms | only a little better than recomputing |
 | Recompute with prefill | 900 ms or more | also takes GPU time from everyone else |
 
-Never read KV from disk inside the decode loop. Between turns, one restore followed by normal decoding is a good trade.
+Do not read KV from disk inside the decode loop. Between turns, offloading is worth it, because the chat needs one restore and then decodes at normal speed.
 
 ### Where should the KV cache live?
 
-The naive approach reserves a full context per chat and wastes most of it. The two engines we follow start from different ideas:
+Reserving a full context for every chat wastes the part each chat never uses. vLLM and SGLang avoid this in different ways:
 
 ```mermaid
 flowchart TB
@@ -426,10 +426,10 @@ flowchart TB
   end
 ```
 
-Paging allocates small fixed-size blocks on demand, so the waste is at most one part-filled block per chat. A radix tree organises the cache by shared prefix, so common text is stored once. Neither changes the attention maths. Two things to remember about prefix reuse:
+Paging allocates small fixed-size blocks on demand, so the waste is at most one part-filled block per chat. A radix tree organises the cache by shared prefix, so common text is stored once. Neither changes the attention maths. Prefix reuse has two limits:
 
-- **It runs strictly from the first token.** What counts is the longest common prefix, not the overall overlap. A timestamp at the top of a system prompt drops reuse to almost nothing.
-- **It saves capacity and prefill, not necessarily bandwidth.** A shared prefix is stored once, but in this model each chat's attention still reads it on every step.
+- **It starts at the first token.** Only the longest common prefix counts, so matching text later in the prompt does not help. A timestamp at the top of a system prompt drops reuse to almost nothing.
+- **It may not save bandwidth.** The engine stores and prefills a shared prefix once, but in this calculation each chat's attention still reads it on every step.
 
 ---
 
@@ -457,9 +457,9 @@ print(serve(w_bytes=1))                # FP8 weights: 203 fit, 13.7 ms
 print(serve(w_bytes=1, kv_bytes=1))    # FP8 weights and KV: 406 fit, 8.0 ms
 ```
 
-It leaves out attention's own arithmetic, communication between GPUs and launch overhead, so read its latencies as a floor.
+It leaves out attention's own arithmetic, communication between GPUs and launch overhead, so real latencies will be higher.
 
-### The numbers worth remembering
+### Numbers to remember
 
 | Quantity | Value |
 |---|---|
@@ -470,4 +470,4 @@ It leaves out attention's own arithmetic, communication between GPUs and launch 
 | Step time with a full pool | 20.3 ms |
 | Cache outweighs weights after | 122,000 cached tokens |
 
-**Next:** 01 · Architecture, on how a serving engine turns these constraints into a scheduler, a KV-cache manager and workers.
+**Next:** 01 · Architecture will cover the parts of a serving engine: the scheduler, the KV-cache manager and the workers.
