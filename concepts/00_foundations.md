@@ -468,4 +468,4 @@ It leaves out attention's own arithmetic, communication between GPUs and launch 
 | Step time with a full pool | 20.3 ms |
 | Cache is larger than the weights beyond | 122,000 cached tokens |
 
-**Next:** 01 · Architecture will cover the parts of a serving engine: the scheduler, the KV-cache manager and the workers.
+**Next:** [01 · vLLM architecture](01_vllm_architecture.md) covers the parts of a serving engine: the scheduler, the KV-cache manager and the workers.
