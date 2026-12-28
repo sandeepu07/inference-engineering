@@ -292,7 +292,7 @@ Step N reads about the same bytes as any other step, but it has to process 2,048
 \frac{53.5\ \text{GB}}{3.35\ \text{TB/s}}=16\ \text{ms of reading}
 ```
 
-All 127 answering chats see one gap of 56 ms. Without chunking, a longer prompt would cause a longer gap. Suppose a shopper pastes an 8,000-token contract. Run whole, it stalls everyone for 220 ms. With a budget of 2,048 it takes four steps of 56 ms and one of 16 ms. The shopper waits 241 ms for the first token, and nobody else waits more than 56 ms at a time.
+All 127 answering chats see one gap of 56 ms. Without chunking, a longer prompt would cause a longer gap. Suppose a shopper pastes an 8,000-token contract. Run whole, it stalls everyone for 220 ms. With a budget of 2,048 it takes four steps of 56 ms and one of 16 ms. The shopper waits 241 ms for the first token, and nobody else waits more than 56 ms at a time. These times leave out attention's own arithmetic, which adds about 3% to a 2,000-token prompt and 13% to this one.
 
 ### Choosing a budget
 
@@ -439,7 +439,7 @@ Overlap hides the CPU work only while that work is shorter than the GPU step. A 
 
 ### How many chats should the store run?
 
-Sharing the policy text lets 404 chats fit, but the step would take 40 ms. Suppose we want at most 25 ms between tokens, or 40 tokens per second for each shopper.
+Sharing the policy text lets 404 chats fit, but the step would take 40 ms. Suppose we want a mean gap of at most 25 ms between tokens, or 40 tokens per second for each shopper.
 
 ```math
 B=\frac{25\ \text{ms}\times3.35\ \text{TB/s}-16\ \text{GB}}{2{,}250\times128\ \text{KiB}}\approx 230\ \text{chats}
@@ -465,7 +465,7 @@ vllm serve meta-llama/Llama-3.1-8B-Instruct \
   --max-model-len 8192 --max-num-seqs 170 --max-num-batched-tokens 900
 ```
 
-A full step of 900 tokens takes 25 ms, and a whole 464-token prompt fits beside 170 decodes. Raise `--max-num-seqs` while P99 inter-token latency stays under 25 ms. If you leave both settings out on an H100, the defaults allow 1,024 chats. The pool is then the only limit on chats, and the store can drift to 404 chats or more, with gaps of at least 40 ms and some preemption. Prefix caching and chunked prefill are already on by default.
+A full step of 900 tokens takes 25 ms if reading and arithmetic overlap perfectly, and about 40 ms if the 730 prompt tokens add their own time. A whole 464-token prompt fits beside 170 decodes. [vLLM performance](07_vllm_performance.md#the-best-case-and-the-cautious-case) adds the reading and prefill times instead of overlapping them, and gets 178 chats for the same mean gap. Raise `--max-num-seqs` while the mean gap stays under 25 ms. Check P99 separately, because a step that carries a prompt is longer. If P99 must also stay under 25 ms, lower the token budget first. With 100 chats and a budget of 500, a full step takes 24.6 ms even if the times add. If you leave both settings out on an H100, the defaults allow 1,024 chats. The pool is then the only limit on chats, and the store can drift to 404 chats or more, with gaps of at least 40 ms and some preemption. Prefix caching and chunked prefill are already on by default.
 
 ### Where should the timestamp go?
 
@@ -664,4 +664,13 @@ This version records hashes after the pass, so it shares a prefix one step later
 | Hash of block $`i`$ | $`H(h_{i-1},\ \text{16 token IDs})`$ |
 | When no block is free | the newest chat gives up its blocks and keeps its tokens |
 
-**Next:** 02 · Tiling will look inside one step, at how the GPU cuts a matrix multiply into pieces that fit on the chip. 03 · SGLang architecture will cover an engine that organises the same cache as a tree of prefixes.
+### Where this connects
+
+| Document | What it adds |
+|---|---|
+| [Foundations](00_foundations.md) | why the bytes read per step set the step time |
+| [Serving with vLLM](04_serving_with_vllm.md) | the API in front of the engine: templates, sampling, tools and adapters |
+| [Benchmarking](06_benchmarking.md) | how to find the arrival rate where the queue starts to grow |
+| [vLLM performance](07_vllm_performance.md) | how to choose the chat cap and the token budget |
+
+**Next:** [Tiling](02_tiling.md) looks inside one step, at how the GPU cuts a matrix multiply into pieces that fit on the chip. [SGLang architecture](03_sglang_architecture.md) covers an engine that organises the same cache as a tree of prefixes.

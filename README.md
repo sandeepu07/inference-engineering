@@ -16,7 +16,7 @@ inference-engineering/
 
 | Folder | What goes here |
 |---|---|
-| [`concepts/`](concepts/) | Numbered write-ups of how inference works and what it means for serving, starting with [00 · Foundations](concepts/00_foundations.md) |
+| [`concepts/`](concepts/) | Numbered write-ups of how inference works and what it means for serving, from [Foundations](concepts/00_foundations.md) to [Mixture of experts](concepts/12_mixture_of_experts.md) |
 | [`notebook/`](notebook/) | Two notebooks per topic: **starter** (the concept in its simplest form, using high-level APIs) and **deep dive** (the same concept implemented with real code and the underlying math, no abstractions) |
 | [`experiments/`](experiments/) | Every inference experiment we run — benchmarking vLLM vs SGLang, engine parameters, hardware, precision — each reproducible from its own config |
 | [`research/`](research/) | The single source of truth for our research and the resulting paper(s) |

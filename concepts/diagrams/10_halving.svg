@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-label="Bytes read per decode step by 128 chats for a 0.6B, 8B and 70B model, with the half that 8 bits removes" font-family="Liberation Sans, Helvetica, Arial, sans-serif"><rect width="760" height="330" fill="#ffffff"/>
+<text x="20.0" y="26.0" font-size="15" fill="#191919" text-anchor="start" font-weight="700">Bytes read by one decode step with 128 chats, 16-bit weights and KV</text>
+<rect x="20.0" y="40.0" width="12.0" height="12" fill="#257de0" />
+<text x="37.0" y="51.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">weights</text>
+<rect x="110.0" y="40.0" width="12.0" height="12" fill="#00b894" />
+<text x="127.0" y="51.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">KV cache</text>
+<rect x="210.0" y="40.0" width="12.0" height="12" fill="#ffffff" stroke="#191919" stroke-dasharray="3 2"/>
+<text x="227.0" y="51.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">outlined: the bytes that 8 bits removes</text>
+<text x="20.0" y="90.0" font-size="14" fill="#191919" text-anchor="start" font-weight="700">0.6B</text>
+<text x="20.0" y="106.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Qwen3, 1 GPU</text>
+<rect x="150.0" y="76.0" width="2.8" height="36" fill="#257de0" />
+<rect x="153.8" y="76.0" width="78.4" height="36" fill="#00b894" />
+<rect x="193.0" y="78.0" width="37.2" height="32" fill="none" stroke="#191919" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="150.0" y="130.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">1.2 GB weights + 33.0 GB KV. 8 bits removes 0.6 GB from the weights or 16.5 GB from the KV.</text>
+<text x="20.0" y="170.0" font-size="14" fill="#191919" text-anchor="start" font-weight="700">8B</text>
+<text x="20.0" y="186.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Llama 3.1, 1 GPU</text>
+<rect x="150.0" y="156.0" width="38.0" height="36" fill="#257de0" />
+<rect x="189.0" y="156.0" width="89.6" height="36" fill="#00b894" />
+<rect x="169.0" y="158.0" width="17.0" height="32" fill="none" stroke="#191919" stroke-width="1.5" stroke-dasharray="5 3"/>
+<rect x="233.8" y="158.0" width="42.8" height="32" fill="none" stroke="#191919" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="150.0" y="210.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">16.0 GB weights + 37.7 GB KV. 8 bits removes 8.0 GB from the weights or 18.9 GB from the KV.</text>
+<text x="20.0" y="250.0" font-size="14" fill="#191919" text-anchor="start" font-weight="700">70B</text>
+<text x="20.0" y="266.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Llama 3.1, 4 GPUs</text>
+<rect x="150.0" y="236.0" width="334.6" height="36" fill="#257de0" />
+<rect x="485.6" y="236.0" width="223.9" height="36" fill="#00b894" />
+<rect x="317.3" y="238.0" width="165.3" height="32" fill="none" stroke="#191919" stroke-width="1.5" stroke-dasharray="5 3"/>
+<rect x="597.5" y="238.0" width="110.0" height="32" fill="none" stroke="#191919" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="150.0" y="290.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">141.0 GB weights + 94.4 GB KV. 8 bits removes 70.5 GB from the weights or 47.2 GB from the KV.</text>
+<text x="20.0" y="322.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Same scale for all three rows.</text>
+</svg>
