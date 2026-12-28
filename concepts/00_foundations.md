@@ -257,6 +257,8 @@ Below 295, memory bandwidth limits the step. Above it, arithmetic does.
 
 Real workloads do not reach peak arithmetic. From here on **we assume prefill reaches a little under 60% of peak, which makes our 2,000-token prefill 55 ms** rather than 32. Replace this assumption with your own measurement.
 
+This rate holds for prompts of a few thousand tokens. Attention also compares each token with all earlier ones. For Llama 3.1 8B this adds about 0.52 million FLOPs per token for each token of context. During prefill the average context is half the prompt, so the extra arithmetic is 3% for a 2,000-token prompt, 26% for a 16,000-token prompt and 52% for a 32,000-token prompt.
+
 ---
 
 ## 7. How batching raises throughput, and its limit
@@ -401,8 +403,8 @@ For a 32K chat (4.29 GB), assuming NVMe at 7 GB/s and PCIe 5.0 ×16 at about 64 
 |---|---:|---|
 | Read from VRAM | 1.3 ms | needed on every step |
 | Restore from CPU memory | 67 ms | fast enough between turns |
-| Restore from NVMe | 610 ms | only a little better than recomputing |
-| Recompute with prefill | 900 ms or more | also takes GPU time from other chats |
+| Restore from NVMe | 610 ms | less than half the time of recomputing |
+| Recompute with prefill | about 1.4 s | also takes GPU time from other chats |
 
 Do not read KV from disk inside the decode loop. Between turns, offloading is worth it, because the chat needs one restore and then decodes at normal speed.
 
@@ -468,4 +470,4 @@ It leaves out attention's own arithmetic, communication between GPUs and launch 
 | Step time with a full pool | 20.3 ms |
 | Cache is larger than the weights beyond | 122,000 cached tokens |
 
-**Next:** [01 · vLLM architecture](01_vllm_architecture.md) covers the parts of a serving engine: the scheduler, the KV-cache manager and the workers.
+**Next:** [vLLM architecture](01_vllm_architecture.md) covers the parts of a serving engine: the scheduler, the KV-cache manager and the workers. If queries, keys and values are new to you, read [A transformer by hand](08_transformer_by_hand.md) first.
