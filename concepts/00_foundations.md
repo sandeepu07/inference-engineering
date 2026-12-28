@@ -1,4 +1,4 @@
-# 00 · Foundations: LLM inference is limited by memory
+# Foundations: LLM inference is limited by memory
 
 To write one token for one chat, an H100 spends about 4.8 ms reading the weights of an 8B model and 0.016 ms doing maths on them. Batching shares that read across chats, and quantization shrinks it.
 
@@ -10,8 +10,6 @@ Our view:
 - **Plan capacity by counting bytes.** The bytes read per step set the latency, the number of chats and the cost.
 
 We calculated the numbers below from published hardware specifications and model shapes. We did not measure them. Treat latencies as lower bounds. To run the ideas, start with the [starter notebook](../notebook/00_llm_inference_fundamentals_starter.ipynb) and then the [deep dive](../notebook/00_llm_inference_fundamentals_deep_dive.ipynb).
-
-**Contents:** [Reference setup](#1-the-reference-setup) · [Generation loop](#2-the-generation-loop) · [Attention and the KV cache](#3-attention-and-why-the-kv-cache-works) · [VRAM](#4-where-the-vram-goes) · [Memory hierarchy](#5-why-the-weights-are-re-read-every-step) · [Two limits](#6-compute-bound-or-memory-bound) · [Batching](#7-what-batching-buys-and-where-it-stops) · [Latency](#8-latency-for-the-user) · [Cost](#9-what-a-token-costs) · [Using these numbers](#10-using-these-numbers) · [Calculator](#11-a-calculator)
 
 ---
 
